@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lulaweb | Création de Sites Web & IA en Savoie</title>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <style>
         /* --- CONFIGURACIÓN DE ESTILO VIBRANTE --- */
         :root {
@@ -11,7 +12,7 @@
             --text-color: #f0f0f0;
             --accent-primary: #8A2BE2; /* Violeta Vibrante */
             --accent-secondary: #00FFFF; /* Cian Eléctrico */
-            --glass: rgba(255, 255, 255, 0.05);
+            --glass: rgba(20, 20, 35, 0.7); /* Un poco más oscuro para que resalte el fondo */
         }
 
         * {
@@ -28,20 +29,21 @@
             overflow-x: hidden;
         }
 
-        /* --- ANIMACIONES --- */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
+        /* --- EL FONDO DE PARTÍCULAS --- */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #0a0a0a 70%);
+            z-index: -10; /* Detrás de todo */
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        /* --- ANIMACIONES DE SCROLL --- */
         .animate-on-scroll {
-            opacity: 0; /* Invisible al principio */
+            opacity: 0;
             transition: all 0.8s ease-out;
             transform: translateY(30px);
         }
@@ -59,10 +61,10 @@
             padding: 20px 50px;
             position: fixed;
             width: 100%;
-            background: rgba(10, 10, 10, 0.9);
+            background: rgba(10, 10, 10, 0.8);
             backdrop-filter: blur(10px);
             z-index: 1000;
-            border-bottom: 1px solid var(--accent-primary);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.3);
         }
 
         .logo {
@@ -94,7 +96,7 @@
             align-items: center;
             text-align: center;
             padding: 0 20px;
-            background: radial-gradient(circle at 50% 50%, #1a0b2e 0%, #0a0a0a 70%);
+            /* Quitamos el fondo aquí para que se vea el de partículas */
         }
 
         .hero h1 {
@@ -103,40 +105,39 @@
             background: linear-gradient(to right, var(--accent-secondary), var(--accent-primary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: fadeIn 1.5s ease-out;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
         }
 
         .hero p {
             font-size: 1.5rem;
             max-width: 600px;
             margin-bottom: 40px;
-            color: #ccc;
-            animation: fadeIn 2s ease-out;
+            color: #ddd;
         }
 
         .cta-button {
             padding: 15px 40px;
             font-size: 1.2rem;
-            background: transparent;
+            background: rgba(0, 255, 255, 0.1);
             color: var(--accent-secondary);
             border: 2px solid var(--accent-secondary);
             border-radius: 50px;
             text-decoration: none;
             transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            animation: fadeIn 2.5s ease-out;
+            backdrop-filter: blur(5px);
         }
 
         .cta-button:hover {
             background: var(--accent-secondary);
             color: var(--bg-color);
-            box-shadow: 0 0 20px var(--accent-secondary);
+            box-shadow: 0 0 30px var(--accent-secondary);
         }
 
-        /* --- SERVICIOS --- */
+        /* --- SECCIONES --- */
         .section {
             padding: 100px 50px;
+            position: relative;
+            z-index: 1; /* Delante del fondo */
         }
 
         h2 {
@@ -144,6 +145,7 @@
             margin-bottom: 50px;
             text-align: center;
             color: var(--accent-primary);
+            text-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
         }
 
         .services-grid {
@@ -156,7 +158,8 @@
             background: var(--glass);
             padding: 40px;
             border-radius: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); /* Efecto cristal */
             transition: transform 0.3s, border-color 0.3s;
         }
 
@@ -175,16 +178,17 @@
         /* --- SOBRE MÍ --- */
         .about-container {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 50px;
             justify-content: center;
         }
 
         .about-text {
-            max-width: 600px;
+            max-width: 700px;
             font-size: 1.1rem;
             line-height: 1.8;
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
         }
 
         .highlight {
@@ -193,9 +197,8 @@
         }
 
         /* --- CONTACTO --- */
-        .contact {
-            text-align: center;
-            background: linear-gradient(to top, #1a0b2e, #0a0a0a);
+        .contact-section-bg {
+             background: rgba(10, 10, 20, 0.8); /* Fondo semi-transparente para leer bien */
         }
 
         .email-link {
@@ -203,24 +206,30 @@
             color: var(--text-color);
             text-decoration: none;
             border-bottom: 2px solid var(--accent-primary);
-            transition: color 0.3s;
+            transition: all 0.3s;
         }
 
         .email-link:hover {
             color: var(--accent-secondary);
             border-color: var(--accent-secondary);
+            text-shadow: 0 0 10px var(--accent-secondary);
         }
 
         footer {
             text-align: center;
             padding: 20px;
+            background: #050505;
             color: #666;
             font-size: 0.9rem;
+            position: relative;
+            z-index: 2;
         }
 
     </style>
 </head>
 <body>
+
+    <div id="particles-js"></div>
 
     <nav>
         <div class="logo">Lulaweb</div>
@@ -232,32 +241,26 @@
     </nav>
 
     <header class="hero">
-        <h1>Web Design & Intelligence Artificielle</h1>
-        <p>Création de sites web modernes, artistiques et intelligents. Donnez vie à vos idées.</p>
-        <a href="#contact" class="cta-button">Lancer mon projet</a>
-        
-        <div style="position: absolute; width: 300px; height: 300px; background: var(--accent-primary); filter: blur(150px); opacity: 0.3; z-index: -1; animation: float 6s infinite ease-in-out;"></div>
+        <h1 class="animate-on-scroll">Web Design & Intelligence Artificielle</h1>
+        <p class="animate-on-scroll">Création de sites web modernes, artistiques et intelligents. Donnez vie à vos idées.</p>
+        <a href="#contact" class="cta-button animate-on-scroll">Lancer mon projet</a>
     </header>
 
     <section id="services" class="section">
         <h2 class="animate-on-scroll">Mes Services</h2>
         <div class="services-grid">
-            
             <div class="card animate-on-scroll">
                 <h3>Sites Vitrine</h3>
                 <p>Une présence en ligne élégante et efficace pour présenter votre activité au monde entier.</p>
             </div>
-
             <div class="card animate-on-scroll">
                 <h3>E-commerce</h3>
                 <p>Boutiques en ligne performantes pour vendre vos produits 24h/24 et 7j/7.</p>
             </div>
-
             <div class="card animate-on-scroll">
                 <h3>Design Graphique</h3>
                 <p>Création de logos et illustrations sur mesure pour une identité visuelle unique.</p>
             </div>
-
             <div class="card animate-on-scroll">
                 <h3>Solutions IA</h3>
                 <p>Intégration d'intelligence artificielle et d'automatisations pour un site plus intelligent.</p>
@@ -278,7 +281,7 @@
         </div>
     </section>
 
-    <section id="contact" class="section contact">
+    <section id="contact" class="section contact-section-bg">
         <h2 class="animate-on-scroll">Travaillons ensemble</h2>
         <p class="animate-on-scroll" style="margin-bottom: 30px;">Prêt à digitaliser votre projet ?</p>
         <a href="mailto:contact@lulaweb.fr" class="email-link animate-on-scroll">Me contacter</a>
@@ -289,11 +292,59 @@
     </footer>
 
     <script>
-        // SCRIPT PARA DETECTAR EL SCROLL Y ACTIVAR ANIMACIONES
-        const observerOptions = {
-            threshold: 0.2 // Se activa cuando el 20% del elemento es visible
-        };
+        // 1. CONFIGURACIÓN DE LAS PARTÍCULAS (El fondo animado)
+        particlesJS("particles-js", {
+            "particles": {
+                "number": {
+                    "value": 80, // Cantidad de partículas
+                    "density": { "enable": true, "value_area": 800 }
+                },
+                "color": { "value": ["#8A2BE2", "#00FFFF"] }, // Tus colores: Violeta y Cian
+                "shape": {
+                    "type": "circle",
+                    "stroke": { "width": 0, "color": "#000000" }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": true
+                },
+                "size": {
+                    "value": 3,
+                    "random": true
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150, // Distancia para conectar líneas
+                    "color": "#8A2BE2", // Color de las líneas (violeta)
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2, // Velocidad de movimiento
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" }, // Las líneas se pegan al ratón
+                    "onclick": { "enable": true, "mode": "push" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 1 } }
+                }
+            },
+            "retina_detect": true
+        });
 
+        // 2. SCRIPT PARA LAS ANIMACIONES AL HACER SCROLL
+        const observerOptions = { threshold: 0.2 };
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -301,7 +352,6 @@
                 }
             });
         }, observerOptions);
-
         document.querySelectorAll('.animate-on-scroll').forEach((element) => {
             observer.observe(element);
         });
